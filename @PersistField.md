@@ -1,26 +1,31 @@
 # Quick Example
 ## Input
 ```java
-class MyClass {
-    //
+public class ExampleObject {
     @PersistField
-    private final String id;
-    // 
-    @PersistField("array")
-    private final String[] strings;
+    private String name;
 
-
+    @PersistField("info/age")
+    private int age;
 
     @Constructor
-    private MyClass(@Parameter String id, @Parameter("array") List<String> extra) {
-        this.id = id;
-        this.strings = extra == null ? {"Hello", ", ", "World", "!"} : extra.toArray(String[]::new);
+    public ExampleObject(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    @PersistResult("name-and-age")
+    public String getNameAndAge() {
+        return name + " is " + age + " years old.";
     }
 }
 ```
 
 ## Output
 ```yaml
-id:
+name: ...
+info:
+  age: ...
+name-and-age: ...
 ```
 ---
